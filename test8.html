@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>trobaia: Todos los Modelos, Un Solo Chat. Tu Plataforma AI Todo-en-One</title>
+    <meta name="description" content="Alterna entre GPT-4o, Claude 3 Opus, Gemini y más de 50 modelos AI Open-Source y privados en un único webchat. Sin límites, con total privacidad y por una tarifa fija.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    
+    <style>
+        /* 2. Estilos CSS (Configuración y Diseño Principal) */
+        :root {
+            --color-primary: #00a6fb; /* Azul */
+            --color-secondary: #900efd; /* Púrpura */
+            --color-background-dark: #020617; /* Fondo Oscuro */
+            --color-text-light: #f1f5ff; 
+            --color-text-muted: #cbd5e1; 
+            --color-card-background: rgba(255, 255, 255, 0.05); 
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+            --max-width: 1200px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--color-background-dark);
+            color: var(--color-text-light);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        h1 { font-size: 3rem; font-weight: 800; line-height: 1.1; margin-bottom: 1rem; }
+        h2 { font-size: 2.25rem; font-weight: 700; line-height: 1.2; margin-bottom: 1rem; }
+        h3 { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem; }
+        p { margin-bottom: 1rem; color: var(--color-text-muted); }
+        .text-primary { color: var(--color-primary); font-weight: 600; }
+        .text-center { text-align: center; }
+
+        /* Estilo para el LOGO de Imagen */
+        .logo { 
+            font-size: 1.8rem; 
+            font-weight: 800; 
+            color: var(--color-text-light); 
+            text-decoration: none; 
+            height: 40px; /* Asegura que el contenedor del logo tenga una altura para centrar la nav */
+            display: flex;
+            align-items: center;
+        }
+        .logo img {
+            height: 100%; /* Ajusta la altura de la imagen al contenedor */
+            width: auto;
+        }
+
+        /* NUEVO: Estilos para Google Material Symbols */
+        .material-symbols-outlined {
+          /* Configuración base: Outline, peso normal, tamaño grande por defecto */
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+          font-size: 1.5rem;
+          line-height: 1;
+        }
+
+        /* Estilos para iconos de lista de características y precios */
+        .plan-features li .material-symbols-outlined.check {
+            color: #22c55e; /* Verde para checkmarks */
+            font-variation-settings: 'FILL' 1, 'wght' 600; /* Lleno y un poco más grueso */
+            margin-right: 0.5rem;
+        }
+        .plan-features li .material-symbols-outlined.plus {
+            color: var(--color-text-muted);
+            margin-right: 0.5rem;
+        }
+
+        /* Estilos para iconos de Comparativa (Header) */
+        .comparison-header .material-symbols-outlined.check {
+            color: #22c55e;
+            font-size: 1.8rem;
+            font-variation-settings: 'FILL' 1, 'wght' 600;
+            margin-right: 0.5rem;
+        }
+        .comparison-header .material-symbols-outlined.cancel {
+            color: #fb2056; /* Rojo para la X */
+            font-size: 1.8rem;
+            font-variation-settings: 'FILL' 1, 'wght' 600;
+            margin-right: 0.5rem;
+        }
+        /* FIN DE ESTILOS DE ICONOS */
+        
+        /* HEADER & CTA Principal */
+        .header { padding: 1rem 0; }
+        .nav { display: flex; justify-content: space-between; align-items: center; }
+        
+        .btn-main {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            background: linear-gradient(65deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: var(--color-text-light);
+            transition: transform 0.3s ease;
+        }
+        .btn-main:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 166, 251, 0.4);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--color-text-light);
+            margin-bottom: 2rem;
+        }
+        .hero-video {
+            margin-top: var(--spacing-lg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-video video {
+            width: 100%;
+            display: block;
+        }
+
+        /* SECCIÓN DE COMPARATIVA - ESTILOS MEJORADOS Y RESPONSIVOS */
+        .section { padding: var(--spacing-xl) 0; }
+        
+        .comparison-grid-wrapper {
+            margin-top: var(--spacing-lg);
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* 2 columnas para escritorio */
+            gap: 0; 
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .comparison-column {
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 0;
+        }
+        
+        /* Estilo para la columna del Competidor (Opaca) */
+        .comparison-column.competitor-style {
+            background-color: #1e293b; /* Fondo más gris y opaco */
+            opacity: 1; 
+        }
+
+        /* Estilo para la columna de trobaia (Destacada) */
+        .comparison-column.makai-style { /* Nombre de clase mantenido para simplicidad, pero ahora es trobaia */
+            background: var(--color-background-dark);
+            border: 3px solid var(--color-primary); /* Borde para destacar */
+        }
+
+        .comparison-header {
+            padding: 1.5rem;
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--color-text-light);
+            text-align: center;
+            /* Se ha añadido flexbox para alinear el icono con el texto */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(90deg, rgba(0, 166, 251, 0.2), rgba(144, 14, 253, 0.2));
+        }
+
+        .comparison-header.competitor {
+            background: #1e293b;
+            color: var(--color-text-muted);
+        }
+
+        .comparison-item {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .comparison-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-title {
+            font-size: 0.9rem;
+            font-weight: 400;
+            margin-bottom: 0.25rem;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+        }
+
+        .item-competitor-value {
+            color: var(--color-text-light);
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .item-makai-value {
+            color: var(--color-text-light);
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .item-makai-value strong {
+            font-size: 1.1rem;
+            color: var(--color-primary); 
+        }
+        
+        /* Responsive para la Comparativa */
+        @media (max-width: 768px) {
+            .comparison-grid-wrapper {
+                grid-template-columns: 1fr; /* Apila las columnas en móvil */
+            }
+            .comparison-column.competitor-style {
+                border-bottom: 3px solid var(--color-primary); /* Borde divisor para móvil */
+                opacity: 1; 
+            }
+        }
+        /* FIN DE ESTILOS DE COMPARATIVA */
+
+
+        /* FEATURES */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+        .feature-card {
+            background-color: var(--color-card-background);
+            padding: var(--spacing-md);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .feature-card h3 { 
+            color: var(--color-primary); 
+            display: flex;
+            align-items: center;
+        }
+        .plan-features li {
+            list-style: none; 
+            margin-bottom: 0.75rem; 
+            color: var(--color-text-light); 
+            display: flex; 
+            align-items: center;
+        }
+
+
+        /* PRICING */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+        .pricing-card {
+            background-color: var(--color-card-background);
+            padding: var(--spacing-lg);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .pricing-card-highlight {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 30px rgba(0, 166, 251, 0.5);
+        }
+        .price { font-size: 3rem; font-weight: 800; color: var(--color-text-light); margin-bottom: 0.5rem; }
+        .price span { font-size: 1rem; color: var(--color-text-muted); font-weight: 400; }
+        .plan-features { list-style: none; margin-top: 1rem; flex-grow: 1; }
+        .plan-features li {
+            list-style: none; 
+            margin-bottom: 0.75rem; 
+            color: var(--color-text-light); 
+            display: flex; 
+            align-items: center;
+        }
+        .plan-features li::before { content: none; } /* Desactivamos el viejo estilo de lista */
+
+        /* FOOTER CTA */
+        .footer-cta {
+            background-color: var(--color-primary);
+            color: var(--color-background-dark);
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+            margin-top: var(--spacing-xl);
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+        }
+        .footer-cta h2 { color: var(--color-text-light); font-size: 2.5rem; }
+        .footer-cta .btn-main {
+            background: var(--color-background-dark);
+            color: var(--color-text-light);
+        }
+        .footer-cta .btn-main:hover {
+            box-shadow: 0 5px 15px rgba(2, 6, 23, 0.6);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            .hero { padding: var(--spacing-lg) 0; }
+            .section { padding: var(--spacing-lg) 0; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .pricing-card { margin-bottom: var(--spacing-md); }
+            
+            /* Ajuste responsivo para la Comparativa */
+            .comparison-grid-wrapper {
+                grid-template-columns: 1fr; /* Apila las columnas en móvil */
+            }
+            .comparison-column.competitor-style {
+                border-bottom: 3px solid var(--color-primary); /* Borde divisor para móvil */
+                opacity: 1; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container nav">
+            <a href="#" class="logo">
+                <img src="https://i.postimg.cc/VkMp92sG/logo.png" alt="trobaia Logo"> TROBAIA
+            </a>
+
+            <a href="#pricing" class="btn-main" style="background: none; border: 1px solid var(--color-primary); padding: 0.5rem 1.5rem;">Precios</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <p class="text-primary" style="font-size: 1.25rem;">La Revolución del Webchat AI ha Llegado</p>
+            <h1>
+                Todos los <span style="background: linear-gradient(90deg, var(--color-primary), var(--color-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Modelos AI en un Solo Chat</span>.
+                <br>Flexibilidad y Privacidad sin Competencia.
+            </h1>
+            <p class="hero-subtitle">
+                Alterna entre GPT-4o, Claude 3 Opus, Gemini y más de 50 modelos de vanguardia, en tiempo real, sin perder el contexto.
+            </p>
+            <a href="[LINK_A_PAGO_CREADOR]" class="btn-main" style="margin-right: 1.5rem;">
+                Empieza Gratis (7 Días) →
+            </a>
+            <a href="[LINK_A_PAGO_EQUIPO]" class="btn-main" style="background: none; border: 2px solid var(--color-text-muted); padding: 0.75rem 2rem; color: var(--color-text-light);">
+                Ver Planes de Equipo
+            </a>
+
+            <div class="hero-video">
+                <video autoplay="" controls="" loop="" muted="" src="https://magai.co/wp-content/uploads/2025/05/magai-multi-ai-chat.mp4" playsinline=""></video>
+                </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="text-center">Dejó de Pagar Múltiples Suscripciones.</h2>
+            <p class="text-center" style="max-width: 700px; margin: 0 auto 3rem;">trobaia te ofrece más potencia y control que cualquier competidor (GPT Plus, Claude Pro, etc.), a una fracción del costo.</p>
+
+            <div class="comparison-grid-wrapper">
+                <div class="comparison-column competitor-style">
+                    <div class="comparison-header competitor">
+                        <span class="material-symbols-outlined cancel">cancel</span> Chats y Suscripciones Individuales
+                    </div>
+                    
+                    <div class="comparison-item">
+                        <div class="item-title">Flexibilidad de Modelo</div>
+                        <div class="item-competitor-value">Obliga a <strong>iniciar un chat nuevo</strong>, perdiendo el contexto al cambiar de AI.</div>
+                    </div>
+                    
+                    <div class="comparison-item">
+                        <div class="item-title">Instrucciones de Personalidad (Personas)</div>
+                        <div class="item-competitor-value">Debes <strong>replicar y reescribir</strong> tus instrucciones en cada plataforma.</div>
+                    </div>
+                    
+                    <div class="comparison-item">
+                        <div class="item-title">Límites de Uso</div>
+                        <div class="item-competitor-value">Sujeto a <strong>"cooldowns"</strong> y límites de mensaje diarios o por hora.</div>
+                    </div>
+                    
+                    <div class="comparison-item">
+                        <div class="item-title">Control de Costos</div>
+                        <div class="item-competitor-value">Facturas y pagos <strong>separados</strong> por cada modelo: GPT, Claude, Gemini...</div>
+                    </div>
+                    
+                    <div class="comparison-item" style="border-bottom: none;">
+                        <div class="item-title">Privacidad y Entrenamiento</div>
+                        <div class="item-competitor-value">La mayoría usa la data del chat para <strong>entrenar sus modelos</strong>.</div>
+                    </div>
+                    
+                </div>
+
+                <div class="comparison-column makai-style">
+                    <div class="comparison-header">
+                        <span class="material-symbols-outlined check">check_circle</span> trobaia (Tú Eliges)
+                    </div>
+
+                    <div class="comparison-item">
+                        <div class="item-title">Flexibilidad de Modelo</div>
+                        <div class="item-makai-value"><strong>Transición Fluida</strong> en tiempo real. Pasa de GPT-4o a Claude 3 Opus y viceversa, manteniendo todo el historial.</div>
+                    </div>
+                    
+                    <div class="comparison-item">
+                        <div class="item-title">Instrucciones de Personalidad (Personas)</div>
+                        <div class="item-makai-value"><strong>Personas AI Universales.</strong> Crea tu rol de experto una vez y aplícalo a cualquier modelo con un clic.</div>
+                    </div>
+                    
+                    <div class="comparison-item">
+                        <div class="item-title">Límites de Uso</div>
+                        <div class="item-makai-value"><strong>Una Tarifa Fija, Cero Cooldowns.</strong> Olvídate de los límites y recarga tu uso de forma instantánea.</div>
+                    </div>
+
+                    <div class="comparison-item">
+                        <div class="item-title">Control de Costos</div>
+                        <div class="item-makai-value"><strong>Todo Incluido:</strong> Accede a todos los modelos (privados y Open Source) por una <strong>sola factura</strong>.</div>
+                    </div>
+                    
+                    <div class="comparison-item" style="border-bottom: none;">
+                        <div class="item-title">Privacidad y Entrenamiento</div>
+                        <div class="item-makai-value"><strong>100% Privado y Seguro.</strong> Tu data <strong>jamás</strong> se utiliza para entrenar nuestros modelos.</div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section" id="pricing">
+        <div class="container">
+            <h2 class="text-center">Accede a Todos los Modelos por Menos de lo que Pagas por Uno.</h2>
+            <p class="text-center">Planes sencillos, sin cargos ocultos y con los modelos más caros incluidos.</p>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Plan Creador</h3>
+                    <p>Para freelancers y profesionales individuales.</p>
+                    <div class="price">$19 <span>/mes</span></div>
+                    
+                    <ul class="plan-features">
+                        <li><span class="material-symbols-outlined check">check_circle</span> Todos los Modelos AI (+50)</li>
+                        <li><span class="material-symbols-outlined check">check_circle</span> Editor de Documentos In-Chat</li>
+                        <li><span class="material-symbols-outlined check">check_circle</span> Uso Estándar (Sin Cooldowns)</li>
+                        <li><span class="material-symbols-outlined check">check_circle</span> Personas AI Universales</li>
+                        <li><span class="material-symbols-outlined check">check_circle</span> 1 Usuario</li>
+                    </ul>
+                    <a href="[LINK_A_PAGO_CREADOR]" class="btn-main" style="margin-top: 1.5rem; width: 100%;">
+                        Comenzar con $19/mes
+                    </a>
+                </div>
+
+                <div class="pricing-card pricing-card-highlight">
+                    <p class="text-primary">⭐ MÁS POPULAR</p>
+                    <h3>Plan Equipo</h3>
+                    <p>Colaboración AI para agencias y departamentos.</p>
+                    <div class="price">$39 <span>/mes</span></div>
+                    
+                    <ul class="plan-features">
+                        <li><span class="material-symbols-outlined check">check_circle</span>**Todos los Modelos AI (+50)**</li>
+                        <li><span class="material-symbols-outlined check">check_circle</span> **3X Más Uso** (Prioridad en API)</li>
+                        <li><span class="material-symbols-outlined check">check_circle</span> Colaboración en Tiempo Real</li>
+                        <li><span class="material-symbols-outlined check">check_circle</span> Personas AI Ilimitadas</li>
+                        <li><span class="material-symbols-outlined check">check_circle</span> **5 Usuarios Incluidos**</li>
+                        <li><span class="material-symbols-outlined plus">add_circle</span> Añade más usuarios por $8/mes</li>
+                    </ul>
+                    <a href="[LINK_A_PAGO_EQUIPO]" class="btn-main" style="margin-top: 1.5rem; width: 100%;">
+                        Contratar Plan Equipo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="footer-cta">
+        <div class="container">
+            <h2>¿Listo para <span style="color: var(--color-background-dark);">Liberar tu Potencial</span> de AI?</h2>
+            <p style="color: var(--color-text-light);">Empieza hoy mismo y descubre por qué trobaia es la herramienta AI todo-en-uno definitiva.</p>
+            <a href="[LINK_A_PAGO_CREADOR]" class="btn-main" style="font-size: 1.25rem;">
+                Únete a trobaia y Comienza a Crear →
+            </a>
+        </div>
+    </section>
+
+</body>
+</html>

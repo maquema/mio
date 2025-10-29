@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trobaia: Todos los Modelos, Un Solo Chat. Tu Plataforma AI Todo-en-One</title>
+    <meta name="description" content="Alterna entre GPT-4o, Claude 3 Opus, Gemini y más de 50 modelos AI Open-Source y privados en un único webchat. Sin límites, con total privacidad y por una tarifa fija.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+    <style>
+        /* 2. Estilos CSS (Configuración y Diseño Principal) */
+        :root {
+            --color-primary: #00a6fb; /* Azul */
+            --color-secondary: #900efd; /* Púrpura */
+            --color-background-dark: #020617; /* Fondo Oscuro */
+            --color-text-light: #f1f5ff;
+            --color-text-muted: #cbd5e1;
+            --color-card-background: rgba(255, 255, 255, 0.05);
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+            --max-width: 1200px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--color-background-dark);
+            color: var(--color-text-light);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        h1 { font-size: 3rem; font-weight: 800; line-height: 1.1; margin-bottom: 1rem; }
+        h2 { font-size: 2.25rem; font-weight: 700; line-height: 1.2; margin-bottom: 1rem; }
+        h3 { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem; }
+        p { margin-bottom: 1rem; color: var(--color-text-muted); }
+        .text-primary { color: var(--color-primary); font-weight: 600; }
+        .text-center { text-align: center; }
+
+        /* Estilo para el LOGO de Imagen */
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--color-text-light);
+            text-decoration: none;
+            height: 40px;
+            display: flex;
+            align-items: center;
+        }
+        .logo img {
+            height: 100%;
+            width: auto;
+        }
+
+        /* NUEVO: Estilos para Google Material Symbols */
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+          font-size: 1.5rem;
+          line-height: 1;
+        }
+
+        /* Estilos para iconos de lista de características y precios */
+        .plan-features li .material-symbols-outlined.check {
+            color: #22c55e; /* Verde para checkmarks */
+            font-variation-settings: 'FILL' 1, 'wght' 600;
+            margin-right: 0.5rem;
+        }
+        .plan-features li .material-symbols-outlined.plus {
+            color: var(--color-text-muted);
+            margin-right: 0.5rem;
+        }
+
+        /* Estilos para iconos de Comparativa (Header) */
+        .comparison-header .material-symbols-outlined.check {
+            color: #22c55e;
+            font-size: 1.8rem;
+            font-variation-settings: 'FILL' 1, 'wght' 600;
+            margin-right: 0.5rem;
+        }
+        .comparison-header .material-symbols-outlined.cancel {
+            color: #fb2056; /* Rojo para la X */
+            font-size: 1.8rem;
+            font-variation-settings: 'FILL' 1, 'wght' 600;
+            margin-right: 0.5rem;
+        }
+        /* FIN DE ESTILOS DE ICONOS */
+
+        /* HEADER & CTA Principal */
+        .header { padding: 1rem 0; }
+        .nav { display: flex; justify-content: space-between; align-items: center; }
+
+        .btn-main {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            background: linear-gradient(65deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: var(--color-text-light);
+            transition: transform 0.3s ease;
+        }
+        .btn-main:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 166, 251, 0.4);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--color-text-light);
+            margin-bottom: 2rem;
+        }
+        .hero-video {
+            margin-top: var(--spacing-lg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-video video {
+            width: 100%;
+            display: block;
+        }
+
+        /* NUEVOS ESTILOS PARA EL COMBO DE MODELOS (ICON GRID) */
+        .model-combo-container {
+            padding-top: var(--spacing-lg);
+            padding-bottom: var(--spacing-lg);
+            background-color: var(--color-background-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            margin-top: calc(var(--spacing-md) * 1);
+        }
+
+        .model-combo-wrapper {
+            max-width: 900px; /* Ancho ampliado para la grilla de iconos */
+            width: 90%;
+            background-color: var(--color-card-background);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .model-combo-header {
+            color: var(--color-text-light);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); /* 6 columnas en desktop, adaptativo */
+            gap: 1rem;
+            text-align: center;
+        }
+
+        .model-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+        }
+
+        .model-item:hover {
+            background-color: rgba(0, 166, 251, 0.08);
+        }
+
+        .model-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+            margin-bottom: 0.5rem;
+        }
+
+        .model-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .model-name {
+            font-size: 0.75rem;
+            color: var(--color-text-light);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100px;
+        }
+
+        .model-name-subtle {
+            font-size: 0.65rem;
+            color: var(--color-text-muted);
+            margin-top: -3px;
+        }
+        
+        /* Ajuste responsive para la grilla */
+        @media (max-width: 768px) {
+            .model-grid {
+                grid-template-columns: repeat(4, 1fr); /* 4 columnas en móvil */
+                gap: 0.5rem;
+            }
+            .model-item {
+                padding: 0.25rem;
+            }
+            .model-icon {
+                width: 40px;
+                height: 40px;
+            }
+            .model-name {
+                font-size: 0.6rem;
+                max-width: 80px;
+            }
+        }
+        /* FIN DE ESTILOS DE COMBO DE MODELOS */
+
+        /* SECCIÓN DE COMPARATIVA - AHORA CON ESTILO DE TARJETAS (PRICING CARD STYLE) */
+        .section { padding: var(--spacing-xl) 0; }
+
+        .comparison-grid-wrapper {
+            margin-top: var(--spacing-lg);
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* 2 columnas para escritorio */
+            gap: var(--spacing-md); /* Se añade gap entre tarjetas */
+            border-radius: 0;
+            overflow: visible;
+            box-shadow: none;
+        }
+
+        .comparison-column {
+            background-color: var(--color-card-background);
+            padding: 0;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Estilo para la columna del Competidor (Similar a la tarjeta secundaria) */
+        .comparison-column.competitor-style {
+            background-color: var(--color-card-background);
+            opacity: 1;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Estilo para la columna de Trobaia (Destacada) */
+        .comparison-column.Trobaia-style {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 30px rgba(0, 166, 251, 0.5);
+            background-color: var(--color-background-dark);
+        }
+
+        .comparison-header {
+            padding: 1.5rem;
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--color-text-light);
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.1);
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            margin-bottom: 1rem;
+        }
+
+        .comparison-header.competitor {
+            background: rgba(0, 0, 0, 0.1);
+            color: var(--color-text-muted);
+        }
+
+        .comparison-column.Trobaia-style .comparison-header {
+            background: linear-gradient(90deg, rgba(0, 166, 251, 0.2), rgba(144, 14, 253, 0.2));
+            color: var(--color-text-light);
+        }
+
+        .comparison-item {
+            padding: 0.75rem 1.5rem; /* Ajuste de padding */
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.05); /* Ligeramente más sutil */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* NUEVO: Estilos para el contenedor de valor con icono */
+        .item-value-wrapper {
+            display: flex;
+            align-items: flex-start; /* Alinea el icono con la primera línea de texto si hay varias */
+            margin-top: 0.5rem; /* Espacio entre el título y el valor */
+        }
+
+        /* Estilo para la imagen del logo en los items de comparación */
+        .item-value-wrapper .Trobaia-icon {
+            height: 24px; /* Tamaño del logo */
+            width: auto;
+            margin-right: 0.75rem; /* Espacio entre el logo y el texto */
+            filter: brightness(1.2); /* Pequeño ajuste para que destaque */
+            margin-top: 2px; /* Alineación fina */
+        }
+
+        /* Estilo para el icono de "cancel" en los items de la competencia */
+        .item-value-wrapper .material-symbols-outlined.cancel-icon {
+            color: #fb2056; /* Rojo */
+            font-size: 1.5rem; /* Tamaño de icono */
+            margin-right: 0.75rem;
+            font-variation-settings: 'FILL' 1, 'wght' 600;
+        }
+
+
+        /* FIN DE ESTILOS DE COMPARATIVA MODIFICADOS */
+
+
+        /* FEATURES */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minminmax(300px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+        .feature-card {
+            background-color: var(--color-card-background);
+            padding: var(--spacing-md);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .feature-card h3 {
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+        }
+        .plan-features li {
+            list-style: none;
+            margin-bottom: 0.75rem;
+            color: var(--color-text-light);
+            display: flex;
+            align-items: center;
+        }
+
+
+        /* PRICING */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+        .pricing-card {
+            background-color: var(--color-card-background);
+            padding: var(--spacing-lg);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .pricing-card-highlight {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 30px rgba(0, 166, 251, 0.5);
+        }
+        .price { font-size: 3rem; font-weight: 800; color: var(--color-text-light); margin-bottom: 0.5rem; }
+        .price span { font-size: 1rem; color: var(--color-text-muted); font-weight: 400; }
+        .plan-features { list-style: none; margin-top: 1rem; flex-grow: 1; }
+        .plan-features li {
+            list-style: none;
+            margin-bottom: 0.75rem;
+            color: var(--color-text-light);
+            display: flex;
+            align-items: center;
+        }
+        .plan-features li::before { content: none; } /* Desactivamos el viejo estilo de lista */
+
+        /* FOOTER CTA */
+        .footer-cta {
+            background-color: var(--color-primary);
+            color: var(--color-background-dark);
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+            margin-top: var(--spacing-xl);
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+        }
+        .footer-cta h2 { color: var(--color-text-light); font-size: 2.5rem; }
+        .footer-cta .btn-main {
+            background: var(--color-background-dark);
+            color: var(--color-text-light);
+        }
+        .footer-cta .btn-main:hover {
+            box-shadow: 0 5px 15px rgba(2, 6, 23, 0.6);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            .hero { padding: var(--spacing-lg) 0; }
+            .section { padding: var(--spacing-lg) 0; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .pricing-card { margin-bottom: var(--spacing-md); }
+
+            /* Ajuste responsivo para la Comparativa */
+            .comparison-grid-wrapper {
+                grid-template-columns: 1fr; /* Apila las columnas en móvil */
+                gap: var(--spacing-md);
+            }
+            .comparison-column {
+                margin-bottom: var(--spacing-md);
+            }
+            .comparison-column.competitor-style {
+                border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+                opacity: 1;
+            }
+            .model-combo-wrapper {
+                width: 100%;
+            }
+        }
+        
+        /* NUEVO: Estilo específico para iconos de OpenAI con fondo blanco */
+        .model-icon.model-icon-openai {
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container nav">
+            <a href="#" class="logo">
+                <img src="https://i.postimg.cc/VkMp92sG/logo.png" alt="Trobaia Logo">  &nbsp; TROBAIA
+            </a>
+            <a href="#pricing" class="btn-main" style="background: none; border: 1px solid var(--color-primary); padding: 0.5rem 1.5rem;">Precios</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <p class="text-primary" style="font-size: 1.25rem;">La Revolución del Webchat AI ha Llegado</p>
+            <h1>
+                Todos los <span style="background: linear-gradient(90deg, var(--color-primary), var(--color-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Modelos AI en un Solo Chat</span>.
+                <br>Flexibilidad y Privacidad sin Competencia.
+            </h1>
+            <p class="hero-subtitle">
+                Alterna entre GPT-4o, Claude 3 Opus, Gemini y más de 50 modelos de vanguardia, en tiempo real, sin perder el contexto.
+            </p>
+            <a href="https://buy.stripe.com/00w28r4Fv8Zh2jsgZV1ck04" class="btn-main" style="margin-right: 1.5rem;">
+                Prueba Ya (7 Días) →
+            </a>
+            <a href="https://buy.stripe.com/eVqfZh6ND6R97DM8tp1ck05" class="btn-main" style="margin-top: 1.5rem; background: none; border: 2px solid var(--color-text-muted); padding: 0.75rem 2rem; color: var(--color-text-light);">
+                Ver Planes de Equipo
+            </a>
+
+            <div class="hero-video">
+                <video autoplay="" controls="" loop="" muted="" src="https://magai.co/wp-content/uploads/2025/05/magai-multi-ai-chat.mp4" playsinline=""></video>
+                </div>
+        </div>
+    </section>
+
+    <section class="model-combo-container">
+        <div class="container">
+            <div class="container">
+                <div class="model-combo-header">
+                    <span class="material-symbols-outlined" style="color: var(--color-secondary); margin-right: 0.5rem;">auto_awesome</span>
+                    <span style="background: linear-gradient(90deg, var(--color-primary), var(--color-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        Algunos Modelos de Vanguardia Disponibles en Trobaia (Top 20 + extras)
+                    </span>
+                </div>
+                <div class="model-grid">
+
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="Perplexity Sonar Medium Online" class="h-full w-full object-cover" src="https://openrouter.ai/images/icons/Perplexity.svg">
+                        </div>
+                        <div class="model-name">Sonar Medium Online</div>
+                        <div class="model-name-subtle">by perplexity</div>
+                    </div>
+
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="Perplexity Sonar Small Chat" class="h-full w-full object-cover" src="https://openrouter.ai/images/icons/Perplexity.svg">
+                        </div>
+                        <div class="model-name">Sonar Small Chat</div>
+                        <div class="model-name-subtle">by perplexity</div>
+                    </div>
+
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="NVIDIA Llama 3 8B" class="h-full w-full object-cover" src="https://t0.gstatic.com/faviconV2?client=SOCIAL&amp;type=FAVICON&amp;fallback_opts=TYPE,SIZE,URL&amp;url=https://nvidia.com/&amp;size=256">
+                        </div>
+                        <div class="model-name">Llama 3 8B</div>
+                        <div class="model-name-subtle">by nvidia</div>
+                    </div>
+                    
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="Meta Llama 3 8B" class="h-full w-full object-cover" src="https://t0.gstatic.com/faviconV2?client=SOCIAL&amp;type=FAVICON&amp;fallback_opts=TYPE,SIZE,URL&amp;url=https://ai.meta.com/&amp;size=256">
+                        </div>
+                        <div class="model-name">Llama 3 8B Instruct</div>
+                        <div class="model-name-subtle">by meta</div>
+                    </div>
+
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="Mistral Large" class="h-full w-full object-cover" src="https://openrouter.ai/images/icons/Mistral.png">
+                        </div>
+                        <div class="model-name">Mistral Large</div>
+                        <div class="model-name-subtle">by mistralai</div>
+                    </div>
+                    
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="Mixtral 8x22B" class="h-full w-full object-cover" src="https://openrouter.ai/images/icons/Mistral.png">
+                        </div>
+                        <div class="model-name">Mixtral 8x22B</div>
+                        <div class="model-name-subtle">by mistralai</div>
+                    </div>
+                    
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="Grok Code Fast 1" class="h-full w-full object-cover" src="https://t0.gstatic.com/faviconV2?client=SOCIAL&amp;type=FAVICON&amp;fallback_opts=TYPE,SIZE,URL&amp;url=https://www.x.ai/&amp;size=256">
+                        </div>
+                        <div class="model-name">Grok Code Fast 1</div>
+                        <div class="model-name-subtle">by x-ai</div>
+                    </div>
+
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="Claude Sonnet 4.5" class="h-full w-full object-cover" src="https://openrouter.ai/images/icons/Anthropic.svg">
+                        </div>
+                        <div class="model-name">Claude Sonnet 4.5</div>
+                        <div class="model-name-subtle">by anthropic</div>
+                    </div>
+
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="Gemini 2.5 Flash" class="h-full w-full object-cover" src="https://openrouter.ai/images/icons/GoogleGemini.svg">
+                        </div>
+                        <div class="model-name">Gemini 2.5 Flash</div>
+                        <div class="model-name-subtle">by google</div>
+                    </div>
+
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="Gemini 2.5 Pro" class="h-full w-full object-cover" src="https://openrouter.ai/images/icons/GoogleGemini.svg">
+                        </div>
+                        <div class="model-name">Gemini 2.5 Pro</div>
+                        <div class="model-name-subtle">by google</div>
+                    </div>
+
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="Grok 4 Fast" class="h-full w-full object-cover" src="https://t0.gstatic.com/faviconV2?client=SOCIAL&amp;type=FAVICON&amp;fallback_opts=TYPE,SIZE,URL&amp;url=https://www.x.ai/&amp;size=256">
+                        </div>
+                        <div class="model-name">Grok 4 Fast</div>
+                        <div class="model-name-subtle">by x-ai</div>
+                    </div>
+
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="Claude Sonnet 4" class="h-full w-full object-cover" src="https://openrouter.ai/images/icons/Anthropic.svg">
+                        </div>
+                        <div class="model-name">Claude Sonnet 4</div>
+                        <div class="model-name-subtle">by anthropic</div>
+                    </div>
+
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="Gemini 2.0 Flash" class="h-full w-full object-cover" src="https://openrouter.ai/images/icons/GoogleGemini.svg">
+                        </div>
+                        <div class="model-name">Gemini 2.0 Flash</div>
+                        <div class="model-name-subtle">by google</div>
+                    </div>
+
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="DeepSeek V3 0324" class="h-full w-full object-cover" src="https://openrouter.ai/images/icons/DeepSeek.png">
+                        </div>
+                        <div class="model-name">DeepSeek V3 0324</div>
+                        <div class="model-name-subtle">by deepseek</div>
+                    </div>
+
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="Gemini 2.5 Flash Lite" class="h-full w-full object-cover" src="https://openrouter.ai/images/icons/GoogleGemini.svg">
+                        </div>
+                        <div class="model-name">Gemini 2.5 Flash Lite</div>
+                        <div class="model-name-subtle">by google</div>
+                    </div>
+
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="Qwen3 235B A22B Instruct 2507" class="h-full w-full object-cover" src="https://openrouter.ai/images/icons/Qwen.png">
+                        </div>
+                        <div class="model-name">Qwen3 235B...</div>
+                        <div class="model-name-subtle">by qwen</div>
+                    </div>
+
+                    <div class="model-item">
+                        <div class="model-icon model-icon-openai">
+                            <img width="256" height="256" alt="GPT-4o-mini" class="h-full w-full object-cover" src="https://openrouter.ai/images/icons/OpenAI.svg">
+                        </div>
+                        <div class="model-name">GPT-4o-mini</div>
+                        <div class="model-name-subtle">by openai</div>
+                    </div>
+
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="GLM 4.6" class="h-full w-full object-cover" src="https://t0.gstatic.com/faviconV2?client=SOCIAL&amp;type=FAVICON&amp;fallback_opts=TYPE,SIZE,URL&amp;url=https://z.ai/&amp;size=256">
+                        </div>
+                        <div class="model-name">GLM 4.6</div>
+                        <div class="model-name-subtle">by z-ai</div>
+                    </div>
+
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="Claude Haiku 4.5" class="h-full w-full object-cover" src="https://openrouter.ai/images/icons/Anthropic.svg">
+                        </div>
+                        <div class="model-name">Claude Haiku 4.5</div>
+                        <div class="model-name-subtle">by anthropic</div>
+                    </div>
+
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="DeepSeek R1T2 Chimera (free)" class="h-full w-full object-cover" src="https://openrouter.ai/images/icons/DeepSeek.png">
+                        </div>
+                        <div class="model-name">DeepSeek R1T2</div>
+                        <div class="model-name-subtle">by tngtech</div>
+                    </div>
+
+                    <div class="model-item">
+                        <div class="model-icon model-icon-openai">
+                            <img width="256" height="256" alt="gpt-oss-120b" class="h-full w-full object-cover" src="https://openrouter.ai/images/icons/OpenAI.svg">
+                        </div>
+                        <div class="model-name">gpt-oss-120b</div>
+                        <div class="model-name-subtle">by openai</div>
+                    </div>
+
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="DeepSeek V3.1" class="h-full w-full object-cover" src="https://openrouter.ai/images/icons/DeepSeek.png">
+                        </div>
+                        <div class="model-name">DeepSeek V3.1</div>
+                        <div class="model-name-subtle">by deepseek</div>
+                    </div>
+
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="Gemini 2.5 Flash Preview 09-2025" class="h-full w-full object-cover" src="https://openrouter.ai/images/icons/GoogleGemini.svg">
+                        </div>
+                        <div class="model-name">Gemini 2.5 F.P.</div>
+                        <div class="model-name-subtle">by google</div>
+                    </div>
+
+                    <div class="model-item">
+                        <div class="model-icon model-icon-openai">
+                            <img width="256" height="256" alt="GPT-5" class="h-full w-full object-cover" src="https://openrouter.ai/images/icons/OpenAI.svg">
+                        </div>
+                        <div class="model-name">GPT-5</div>
+                        <div class="model-name-subtle">by openai</div>
+                    </div>
+
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="MiniMax M2 (free)" class="h-full w-full object-cover" src="https://t0.gstatic.com/faviconV2?client=SOCIAL&amp;type=FAVICON&amp;fallback_opts=TYPE,SIZE,URL&amp;url=https://minimaxi.com/&amp;size=256">
+                        </div>
+                        <div class="model-name">MiniMax M2 (free)</div>
+                        <div class="model-name-subtle">by minimax</div>
+                    </div>
+
+                    <div class="model-item">
+                        <div class="model-icon">
+                            <img width="256" height="256" alt="Gemini 2.5 Flash Lite Preview 09-2025" class="h-full w-full object-cover" src="https://openrouter.ai/images/icons/GoogleGemini.svg">
+                        </div>
+                        <div class="model-name">Gemini 2.5 F.L.P.</div>
+                        <div class="model-name-subtle">by google</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <div class="container">
+            <h2 class="text-center">
+                <span style="background: linear-gradient(90deg, var(--color-primary), var(--color-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    Dejó de Pagar Múltiples Suscripciones.
+                </span>
+            </h2>
+            <p class="text-center" style="max-width: 700px; margin: 0 auto 3rem;">Trobaia te ofrece más potencia y control que cualquier competidor (GPT Plus, Claude Pro, etc.), a una fracción del costo.</p>
+
+            <div class="comparison-grid-wrapper">
+                <div class="comparison-column competitor-style">
+                    <div class="comparison-header competitor">
+                        <span class="material-symbols-outlined cancel">cancel</span> Chats y Suscripciones Individuales
+                    </div>
+
+                    <div class="comparison-item">
+                        <div class="item-title">Flexibilidad de Modelo</div>
+                        <div class="item-value-wrapper">
+                            <span class="material-symbols-outlined cancel-icon">cancel</span>
+                            <div class="item-competitor-value">Obliga a <strong>iniciar un chat nuevo</strong>, perdiendo el contexto al cambiar de AI.</div>
+                        </div>
+                    </div>
+
+                    <div class="comparison-item">
+                        <div class="item-title">Instrucciones de Personalidad (Personas)</div>
+                        <div class="item-value-wrapper">
+                            <span class="material-symbols-outlined cancel-icon">cancel</span>
+                            <div class="item-competitor-value">Debes <strong>replicar y reescribir</strong> tus instrucciones en cada plataforma.</div>
+                        </div>
+                    </div>
+
+                    <div class="comparison-item">
+                        <div class="item-title">Límites de Uso</div>
+                        <div class="item-value-wrapper">
+                            <span class="material-symbols-outlined cancel-icon">cancel</span>
+                            <div class="item-competitor-value">Sujeto a <strong>"cooldowns"</strong> y límites de mensaje diarios o por hora.</div>
+                        </div>
+                    </div>
+
+                    <div class="comparison-item">
+                        <div class="item-title">Control de Costos</div>
+                        <div class="item-value-wrapper">
+                            <span class="material-symbols-outlined cancel-icon">cancel</span>
+                            <div class="item-competitor-value">Facturas y pagos <strong>separados</strong> por cada modelo: GPT, Claude, Gemini...</div>
+                        </div>
+                    </div>
+
+                    <div class="comparison-item" style="border-bottom: none;">
+                        <div class="item-title">Privacidad y Entrenamiento</div>
+                        <div class="item-value-wrapper">
+                            <span class="material-symbols-outlined cancel-icon">cancel</span>
+                            <div class="item-competitor-value">La mayoría usa la data del chat para <strong>entrenar sus modelos</strong>.</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="comparison-column Trobaia-style">
+                    <div class="comparison-header">
+                        <span class="material-symbols-outlined check">check_circle</span> Trobaia (Tú Eliges)
+                    </div>
+
+                    <div class="comparison-item">
+                        <div class="item-title">Flexibilidad de Modelo</div>
+                        <div class="item-value-wrapper">
+                            <img src="https://i.postimg.cc/VkMp92sG/logo.png" alt="Trobaia icon" class="Trobaia-icon">
+                            <div class="item-makai-value"><strong>Transición Fluida</strong> en tiempo real. Pasa de GPT-4o a Claude 3 Opus y viceversa, manteniendo todo el historial.</div>
+                        </div>
+                    </div>
+
+                    <div class="comparison-item">
+                        <div class="item-title">Instrucciones de Personalidad (Personas)</div>
+                        <div class="item-value-wrapper">
+                            <img src="https://i.postimg.cc/VkMp92sG/logo.png" alt="Trobaia icon" class="Trobaia-icon">
+                            <div class="item-makai-value"><strong>Personas AI Universales.</strong> Crea tu rol de experto una vez y aplícalo a cualquier modelo con un clic.</div>
+                        </div>
+                    </div>
+
+                    <div class="comparison-item">
+                        <div class="item-title">Límites de Uso</div>
+                        <div class="item-value-wrapper">
+                            <img src="https://i.postimg.cc/VkMp92sG/logo.png" alt="Trobaia icon" class="Trobaia-icon">
+                            <div class="item-makai-value"><strong>Una Tarifa Fija, Cero Cooldowns.</strong> Olvídate de los límites y recarga tu uso de forma instantánea.</div>
+                        </div>
+                    </div>
+
+                    <div class="comparison-item">
+                        <div class="item-title">Control de Costos</div>
+                        <div class="item-value-wrapper">
+                            <img src="https://i.postimg.cc/VkMp92sG/logo.png" alt="Trobaia icon" class="Trobaia-icon">
+                            <div class="item-makai-value"><strong>Todo Incluido:</strong> Accede a todos los modelos (privados y Open Source) por una <strong>sola factura</strong>.</div>
+                        </div>
+                    </div>
+
+                    <div class="comparison-item" style="border-bottom: none;">
+                        <div class="item-title">Privacidad y Entrenamiento</div>
+                        <div class="item-value-wrapper">
+                            <span class="material-symbols-outlined check">check_circle</span>
+                            <div class="item-makai-value"><strong>100% Privado y Seguro.</strong> Tu data <strong>jamás</strong> se utiliza para entrenar nuestros modelos.</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="pricing">
+        <div class="container">
+            <h2 class="text-center">
+                <span style="background: linear-gradient(90deg, var(--color-primary), var(--color-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    Accede a Todos los Modelos por Menos de lo que Pagas por Uno.
+                </span>
+            </h2>
+            <p class="text-center">Planes sencillos, sin cargos ocultos y con los modelos más caros incluidos.</p>
+
+            <div class="pricing-grid">
+                <div class="pricing-card pricing-card-highlight">
+                    <p class="text-primary">⭐ MÁS POPULAR</p>
+                    <h3>Plan Creador</h3>
+                    <p>Para freelancers y profesionales individuales.</p>
+                    <div class="price">$19 <span>/mes</span></div>
+
+                    <ul class="plan-features">
+                        <li><span class="material-symbols-outlined check">check_circle</span> Todos los Modelos AI (+50)</li>
+                        <li><span class="material-symbols-outlined check">check_circle</span> Editor de Documentos In-Chat</li>
+                        <li><span class="material-symbols-outlined check">check_circle</span> Uso Estándar (Sin Cooldowns)</li>
+                        <li><span class="material-symbols-outlined check">check_circle</span> Personas AI Universales</li>
+                        <li><span class="material-symbols-outlined check">check_circle</span> 1 Usuario</li>
+                    </ul>
+                    <a href="https://buy.stripe.com/00w28r4Fv8Zh2jsgZV1ck04" class="btn-main" style="margin-top: 1.5rem; width: 100%;">
+                        Comenzar con $19/mes
+                    </a>
+                </div>
+
+                <div class="pricing-card ">
+                    <p class="text-primary"> MÁS EFICIENCIA</p>
+                    <h3>Plan Equipo</h3>
+                    <p>Colaboración AI para agencias y departamentos.</p>
+                    <div class="price">$39 <span>/mes</span></div>
+
+                    <ul class="plan-features">
+                        <li><span class="material-symbols-outlined check">check_circle</span>Todos los Modelos AI (+50)</li>
+                        <li><span class="material-symbols-outlined check">check_circle</span> 3X Más Uso (Prioridad en API)</li>
+                        <li><span class="material-symbols-outlined check">check_circle</span> Colaboración en Tiempo Real</li>
+                        <li><span class="material-symbols-outlined check">check_circle</span> Personas AI Ilimitadas</li>
+                        <li><span class="material-symbols-outlined check">check_circle</span> 5 Usuarios Incluidos</li>
+                        <li><span class="material-symbols-outlined plus">add_circle</span> Añade más usuarios por $8/mes</li>
+                    </ul>
+                    <a href="https://buy.stripe.com/eVqfZh6ND6R97DM8tp1ck05" class="btn-main" style="margin-top: 1.5rem; width: 100%;">
+                        Contratar Plan Equipo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="footer-cta">
+        <div class="container">
+            <h2>¿Listo para <span style="color: var(--color-background-dark);">Liberar tu Potencial</span> de AI?</h2>
+            <p style="color: var(--color-text-light);">Empieza hoy mismo y descubre por qué Trobaia es la herramienta AI todo-en-uno definitiva.</p>
+            <a href="https://buy.stripe.com/00w28r4Fv8Zh2jsgZV1ck04" class="btn-main" style="font-size: 1.25rem;">
+                Únete a Trobaia y Comienza a Crear →
+            </a>
+        </div>
+    </section>
+
+</body>
+</html>
